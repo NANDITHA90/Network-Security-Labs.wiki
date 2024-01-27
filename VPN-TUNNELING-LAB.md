@@ -106,6 +106,8 @@
 
 ## Packet Transfer
 
+> During Transfer, the Packet is **Encrypted** with **Different IP Address** (Not the Actual IP Address)
+
 ![39cc881a-0a9d-43f3-9248-d3c514546b1e](https://github.com/NANDITHA90/Network-Security-Labs/assets/85455463/7765c0e9-8530-4a9d-a967-721acb52698e)
 
 
