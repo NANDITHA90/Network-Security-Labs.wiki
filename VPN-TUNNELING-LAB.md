@@ -12,6 +12,8 @@
 
 > Updating it to **SECURITYK9**
 
+> License : `license boot module c1900 technology-package securityk9`
+
 ![image](https://github.com/NANDITHA90/Network-Security-Labs/assets/85455463/8cdd1f06-774f-4139-a002-0acdfabdbc41)
 
 ## Access (R1)
