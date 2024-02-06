@@ -16,6 +16,95 @@
 
 ![image](https://github.com/NANDITHA90/Network-Security-Labs/assets/85455463/8cdd1f06-774f-4139-a002-0acdfabdbc41)
 
+
+> !**R1**
+> 
+> crypto isakmp policy 10
+> 
+> 
+>  encryption aes 256
+> 
+>  authentication pre-share
+> 
+>  group 5
+> 
+> !
+> 
+> crypto isakmp key secretkey address 209.165.200.1
+> 
+> !
+> 
+> crypto ipsec transform-set R1-R3 esp-aes 256 esp-sha-hmac
+> 
+> !
+> 
+> crypto map IPSEC-MAP 10 ipsec-isakmp 
+> 
+>  set peer 209.165.200.1
+> 
+>  set pfs group5
+> 
+>  set security-association lifetime seconds 86400
+> 
+>  set transform-set R1->R3 
+> 
+>  match address 100
+> 
+> !
+> 
+> interface GigabitEthernet0/0
+> 
+>  crypto map IPSEC-MAP
+> 
+> !
+> 
+> access-list 100 permit ip 192.168.1.0 0.0.0.255 192.168.3.0 0.0.0.255
+
+
+
+> !**R3**
+> 
+> crypto isakmp policy 10
+> 
+>  encryption aes 256
+> 
+>  authentication pre-share
+> 
+>  group 5
+> 
+> !
+> 
+> crypto isakmp key secretkey address 209.165.100.1
+> 
+> !
+> 
+> crypto ipsec transform-set R3-R1 esp-aes 256 esp-sha-hmac
+> 
+> !
+> 
+> crypto map IPSEC-MAP 10 ipsec-isakmp 
+> 
+>  set peer 209.165.100.1
+> 
+>  set pfs group5
+> 
+>  set security-association lifetime seconds 86400
+> 
+>  set transform-set R3->R1 
+> 
+>  match address 100
+> 
+> !
+> 
+> interface GigabitEthernet0/0
+> 
+>  crypto map IPSEC-MAP
+> 
+> !
+> 
+> access-list 100 permit ip 192.168.3.0 0.0.0.255 192.168.1.0 0.0.0.255
+
+
 ## Access (R1)
 
 ![image](https://github.com/NANDITHA90/Network-Security-Labs/assets/85455463/adbe03e0-b772-4e0a-9803-dd7339b3bd8c)
